@@ -22,6 +22,8 @@ Cada fila pasa por estos estados: **por verificar** → **en revisión** → **v
 
 Los huecos sin confirmar se marcan `[por verificar]`.
 
+Los cambios entran por PR. Quien mantiene la tabla fusiona; el paso a verificado lo aprueba el lead de Data & Evals.
+
 ## Columnas
 
 | Columna | Qué poner |
@@ -29,15 +31,15 @@ Los huecos sin confirmar se marcan `[por verificar]`.
 | id | DS-001, DS-002... |
 | nombre | Nombre oficial del dataset |
 | enlace | URL de descarga (Hugging Face, web...) |
-| categoria_ai_act | 2.1 público · 2.2 privado de terceros · 2.3 rastreado por nosotros · 2.5 sintético · 2.6 otros |
+| categoria_ai_act | 2.1 público · 2.2 privado de terceros · 2.3 rastreado por nosotros · 2.5 sintético generado por nosotros · 2.6 otros. Un dataset sintético de terceros descargado (Hugging Face...) va en 2.1 |
 | modalidad | texto (en v1, siempre) |
-| idiomas | es, ca/va, gl, eu, en |
+| idiomas | es, ca/va, gl, eu, en, separados por comas. Sin valores genéricos como mix |
 | tipo_contenido | web, libros, jurídico, código, matemáticas, conversación... |
 | licencia | Tal como la declara el dataset (CC BY 4.0, ODC-By, Apache 2.0...) |
 | permite_entrenar | sí · no · dudoso. Gratis no significa libre de derechos |
 | reserva_derechos_tdm | Si la fuente respeta las exclusiones de minería de textos (robots.txt y similares) |
 | datos_personales | sí · no · posible |
-| tamano_tras_filtrado_tokens | Tamaño después de nuestro filtrado. Si supera el 3% del total de datos públicos usados, el AI Act lo considera "grande" y hay que nombrarlo en el resumen |
+| tamano_tras_filtrado_tokens | Tamaño después de nuestro filtrado, contado con el tokenizador de referencia spanislm-16k-baseline (el del baseline del minigolfo). Si supera el 3% del total de datos públicos usados, el AI Act lo considera "grande" y hay que nombrarlo en el resumen |
 | fecha_descarga | DD.MM.AAAA |
 | periodo_recogida | MM.AAAA a MM.AAAA, si se conoce |
 | tratamiento_aplicado | Filtros, deduplicación, descontaminación de benchmarks |
